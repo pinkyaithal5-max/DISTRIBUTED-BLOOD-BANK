@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed Blood Bank Network</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="drop">✚</span><div><strong>HemoNet</strong><small>Distributed Blood Bank Network</small></div></div><div class="top-right"><span class="live-dot"></span> SYSTEM DEMO <span class="tag">BCS515D</span></div></header>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">DISTRIBUTED SYSTEMS PROJECT</p><h1>Blood, shared <em>without borders.</em></h1><p class="sub">A network of independent blood bank nodes that coordinate inventory, requests and recovery through distributed-system protocols.</p></div><div class="hero-mark">✚</div></section>
+  <section class="stats" id="stats"><article><span>ACTIVE NODES</span><b id="activeCount">—</b><small>Independent services</small></article><article><span>CONSENSUS LEADER</span><b id="leader">—</b><small>Bully election</small></article><article><span>NETWORK STATUS</span><b class="green" id="networkStatus">Checking</b><small>HTTP node health</small></article></section>
+  <section class="section-head"><div><p class="eyebrow">01 / NETWORK TOPOLOGY</p><h2>Live node monitor</h2></div><button class="ghost" onclick="refresh()">↻ Refresh</button></section>
+  <div class="node-grid" id="nodes"></div>
+  <section class="two-col">
+    <div class="panel"><div class="panel-head"><div><p class="eyebrow">02 / RESOURCE SHARING</p><h2>Blood inventory</h2></div><span class="pill">Replicated data</span></div><div id="inventory" class="inventory"></div></div>
+    <div class="panel"><div class="panel-head"><div><p class="eyebrow">03 / REMOTE PROCEDURE CALL</p><h2>Request blood units</h2></div><span class="pill">2PC transaction</span></div>
+      <form id="requestForm"><label>Coordinator node<select id="nodeSelect"><option value="BB1">BB1 · Coastal</option><option value="BB2">BB2 · City</option><option value="BB3">BB3 · Hillview</option></select></label><div class="form-row"><label>Blood group<select id="bloodGroup"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Units<input id="units" type="number" min="1" max="20" value="1" required></label></div><button class="primary" type="submit">Run distributed request <span>→</span></button></form><div id="requestResult" class="result hidden"></div>
+    </div>
+  </section>
+  <section class="section-head"><div><p class="eyebrow">04 / COORDINATION & TIME</p><h2>Distributed protocols</h2></div></section>
+  <div class="protocol-grid">
+    <article class="protocol"><div class="protocol-icon">⌁</div><h3>Leader election</h3><p>Run the Bully algorithm and select the highest available node ID.</p><button class="text-btn" onclick="runElection()">Start election ↗</button></article>
+    <article class="protocol"><div class="protocol-icon">◷</div><h3>Clock synchronization</h3><p>Apply a simple averaging-based physical clock adjustment and inspect Lamport clocks.</p><button class="text-btn" onclick="syncClocks()">Synchronize clocks ↗</button></article>
+    <article class="protocol"><div class="protocol-icon">▤</div><h3>Distributed file service</h3><p>Read the persistent JSON state file maintained independently by a node.</p><select id="fileNode"><option>BB1</option><option>BB2</option><option>BB3</option></select><button class="text-btn" onclick="viewFile()">Open node file ↗</button></article>
+  </div>
+  <section class="section-head"><div><p class="eyebrow">05 / FAULT TOLERANCE</p><h2>Failure & recovery lab</h2></div></section>
+  <div class="panel failure-panel"><p>Simulate a node becoming unavailable, observe the network, then recover it from its persistent state file. A request requiring every participant will abort if a node is offline.</p><div class="failure-actions"><select id="failureNode"><option>BB1</option><option>BB2</option><option>BB3</option></select><button class="danger" onclick="nodeAction('fail')">Simulate node failure</button><button class="primary small" onclick="nodeAction('recover')">Recover node</button></div><div id="actionResult" class="muted"></div></div>
+  <section class="section-head"><div><p class="eyebrow">06 / EVENT TRACE</p><h2>Node clocks & activity</h2></div></section>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>NODE</th><th>PHYSICAL CLOCK</th><th>LAMPORT CLOCK</th><th>LEADER</th><th>PREPARED TX</th></tr></thead><tbody id="clockRows"></tbody></table></div><div id="events" class="events"></div></div>
+  <footer><span>HemoNet · BCS515D Distributed Systems</span><span>Educational prototype · Not for real medical use</span></footer>
+</main>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
